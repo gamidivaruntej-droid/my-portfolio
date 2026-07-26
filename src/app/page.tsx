@@ -17,6 +17,8 @@ import {
   Code,
   ArrowRight,
   ChevronDown,
+  Menu,
+  X,
 } from "lucide-react";
 
 /* ─────────────── Animation Helpers ─────────────── */
