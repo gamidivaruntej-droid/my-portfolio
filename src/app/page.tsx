@@ -198,6 +198,7 @@ export default function PortfolioPage() {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [sendError, setSendError] = useState("");
   const [activeTab, setActiveTab] = useState("all");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -245,13 +246,22 @@ export default function PortfolioPage() {
     activeTab === "all" ? projects : projects.filter((p) => p.category === activeTab);
 
   /* ─── Floating particles ─── */
-  const particles = Array.from({ length: 18 });
+  const particles = Array.from({ length: 14 });
+
+  const navLinks = [
+    { label: "Home", href: "#hero" },
+    { label: "Services", href: "#services" },
+    { label: "About me", href: "#about" },
+    { label: "Skills & Tools", href: "#skills" },
+    { label: "Portfolio", href: "#portfolio" },
+    { label: "Contact me", href: "#contact" },
+  ];
 
   return (
-    <div className="min-h-screen bg-[#070707] text-white font-sans relative overflow-hidden">
+    <div className="min-h-screen bg-[#070707] text-white font-sans relative overflow-x-hidden">
       {/* Ambient glows */}
-      <div className="pointer-events-none fixed top-[-15%] left-[-10%] w-[55vw] h-[55vw] rounded-full bg-[#ff5500] opacity-[0.03] blur-[180px]" />
-      <div className="pointer-events-none fixed bottom-[10%] right-[-10%] w-[45vw] h-[45vw] rounded-full bg-[#ff5500] opacity-[0.025] blur-[160px]" />
+      <div className="pointer-events-none fixed top-[-15%] left-[-10%] w-[80vw] md:w-[55vw] h-[80vw] md:h-[55vw] rounded-full bg-[#ff5500] opacity-[0.03] blur-[140px] md:blur-[180px]" />
+      <div className="pointer-events-none fixed bottom-[10%] right-[-10%] w-[70vw] md:w-[45vw] h-[70vw] md:h-[45vw] rounded-full bg-[#ff5500] opacity-[0.025] blur-[120px] md:blur-[160px]" />
 
       {/* Floating particles */}
       {particles.map((_, i) => (
@@ -268,20 +278,21 @@ export default function PortfolioPage() {
       <motion.header
         initial={{ y: -80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-        className="fixed top-0 left-0 w-full z-50 bg-[#070707]/75 backdrop-blur-xl border-b border-white/[0.04]"
+        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        className="fixed top-0 left-0 w-full z-50 bg-[#070707]/85 backdrop-blur-xl border-b border-white/[0.04]"
       >
-        <div className="max-w-7xl mx-auto px-6 md:px-12 h-20 grid grid-cols-3 items-center">
-          <div />
-          <nav className="flex items-center justify-center gap-7 whitespace-nowrap">
-            {[
-              { label: "Home", href: "#hero" },
-              { label: "Services", href: "#services" },
-              { label: "About me", href: "#about" },
-              { label: "Skills & Tools", href: "#skills" },
-              { label: "Portfolio", href: "#portfolio" },
-              { label: "Contact me", href: "#contact" },
-            ].map((link, idx) => (
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 md:px-12 h-16 md:h-20 flex items-center justify-between md:grid md:grid-cols-3">
+          
+          {/* Mobile Logo */}
+          <div className="flex items-center">
+            <a href="#hero" className="text-sm font-extrabold tracking-wider text-white md:hidden">
+              VARUN <span className="text-[#ff5500]">TEJ</span>
+            </a>
+          </div>
+
+          {/* Desktop Centered Navigation Links */}
+          <nav className="hidden md:flex items-center justify-center gap-7 whitespace-nowrap">
+            {navLinks.map((link, idx) => (
               <a
                 key={idx}
                 href={link.href}
@@ -292,7 +303,9 @@ export default function PortfolioPage() {
               </a>
             ))}
           </nav>
-          <div className="flex justify-end">
+
+          {/* Desktop Right CTA */}
+          <div className="hidden md:flex justify-end">
             <a
               href="#contact"
               className="px-5 py-2 rounded-full border border-white/10 hover:border-[#ff5500]/60 hover:text-[#ff5500] transition-all duration-300 text-xs font-semibold tracking-wider uppercase hover:shadow-[0_0_18px_rgba(255,85,0,0.15)]"
@@ -300,51 +313,92 @@ export default function PortfolioPage() {
               Let's Talk
             </a>
           </div>
+
+          {/* Mobile Hamburger Toggle Button */}
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="md:hidden p-2 rounded-xl text-zinc-300 hover:text-white bg-zinc-900/80 border border-zinc-800"
+            aria-label="Toggle Navigation Menu"
+          >
+            {mobileMenuOpen ? <X className="w-5 h-5 text-[#ff5500]" /> : <Menu className="w-5 h-5" />}
+          </button>
         </div>
+
+        {/* Mobile Navigation Dropdown Menu */}
+        <AnimatePresence>
+          {mobileMenuOpen && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.3 }}
+              className="md:hidden border-b border-zinc-800/80 bg-[#090909]/95 backdrop-blur-2xl px-6 py-6 space-y-4"
+            >
+              <div className="flex flex-col space-y-3">
+                {navLinks.map((link, idx) => (
+                  <a
+                    key={idx}
+                    href={link.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="text-base font-medium text-zinc-300 hover:text-[#ff5500] py-2 border-b border-zinc-900/60 transition-colors"
+                  >
+                    {link.label}
+                  </a>
+                ))}
+              </div>
+              <a
+                href="#contact"
+                onClick={() => setMobileMenuOpen(false)}
+                className="w-full mt-4 py-3 rounded-xl bg-[#ff5500] text-white font-bold text-xs uppercase tracking-wider text-center block"
+              >
+                Let's Talk
+              </a>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </motion.header>
 
       {/* ── HERO ── */}
-      <section id="hero" className="min-h-screen flex items-center pt-20 max-w-7xl mx-auto px-6 md:px-12">
-        <div className="flex flex-col-reverse lg:flex-row items-center justify-between gap-12 w-full py-20">
-          {/* Left */}
-          <div className="flex-1 max-w-2xl space-y-8">
+      <section id="hero" className="min-h-screen flex items-center pt-24 md:pt-20 max-w-7xl mx-auto px-5 sm:px-8 md:px-12">
+        <div className="flex flex-col-reverse lg:flex-row items-center justify-between gap-10 md:gap-12 w-full py-12 md:py-20">
+          {/* Left Content */}
+          <div className="flex-1 max-w-2xl space-y-5 sm:space-y-8 text-center lg:text-left">
             <motion.span
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3, duration: 0.6 }}
-              className="text-sm font-semibold tracking-[0.22em] text-[#ff5500] uppercase block"
+              transition={{ delay: 0.2, duration: 0.5 }}
+              className="text-xs sm:text-sm font-semibold tracking-[0.2em] text-[#ff5500] uppercase block"
             >
               Hi, I am
             </motion.span>
 
             <motion.h1
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 25 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.45, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-              className="text-5xl sm:text-7xl font-black tracking-tight leading-none"
+              transition={{ delay: 0.35, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+              className="text-3xl sm:text-5xl md:text-7xl font-black tracking-tight leading-tight md:leading-none"
             >
               GAMIDI
-              <br />
+              <br className="hidden sm:inline" />{" "}
               <span className="text-[#ff5500]">VARUN TEJ</span>
             </motion.h1>
 
             <motion.h2
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6, duration: 0.6 }}
-              className="text-xl sm:text-2xl font-bold text-zinc-400 leading-snug"
+              transition={{ delay: 0.5, duration: 0.5 }}
+              className="text-lg sm:text-xl md:text-2xl font-bold text-zinc-400 leading-snug"
             >
               Web Developer ·{" "}
               <span className="text-[#ff5500]">Motion Graphics Enthusiast</span>
-              <br />
-              · Embedded Systems Innovator
+              <br className="hidden sm:inline" /> · Embedded Systems Innovator
             </motion.h2>
 
             <motion.p
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.72, duration: 0.6 }}
-              className="text-zinc-500 leading-relaxed text-base sm:text-lg max-w-lg"
+              transition={{ delay: 0.6, duration: 0.5 }}
+              className="text-zinc-500 leading-relaxed text-sm sm:text-base md:text-lg max-w-lg mx-auto lg:mx-0"
             >
               ECE undergraduate building full-stack MERN platforms, custom embedded hardware,
               and creative motion graphics content from Hyderabad, India.
@@ -354,8 +408,8 @@ export default function PortfolioPage() {
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.84, duration: 0.6 }}
-              className="flex items-center gap-4"
+              transition={{ delay: 0.7, duration: 0.5 }}
+              className="flex items-center justify-center lg:justify-start gap-4 pt-2"
             >
               {[
                 {
@@ -424,10 +478,9 @@ export default function PortfolioPage() {
               }}
             />
 
-            {/* Availability badge */}
-            <div className="absolute bottom-6 left-1/2 -translate-x-1/2 bg-zinc-900/80 backdrop-blur-md border border-zinc-800 px-5 py-3 rounded-2xl flex items-center gap-3 shadow-xl whitespace-nowrap z-10">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#ff5500] animate-pulse" />
-              <span className="text-xs font-bold uppercase tracking-wider text-zinc-300">Available for Freelance</span>
+            {/* Availability badge (No orange dot) */}
+            <div className="absolute bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 bg-zinc-900/80 backdrop-blur-md border border-zinc-800/80 px-4 sm:px-5 py-2.5 sm:py-3 rounded-2xl flex items-center justify-center shadow-xl whitespace-nowrap z-10">
+              <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-zinc-300">Available for Freelance</span>
             </div>
           </motion.div>
         </div>
