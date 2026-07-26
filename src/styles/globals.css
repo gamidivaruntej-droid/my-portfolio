@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 4%;
+    --foreground: 0 0% 98%;
+    --primary: 18 100% 50%; /* Vibrant Orange #FF5500 */
+    --primary-foreground: 0 0% 100%;
+    --card: 0 0% 8%;
+    --card-foreground: 0 0% 98%;
+    --border: 0 0% 15%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 64%;
+    --radius: 1rem;
+  }
+}
+
+body {
+  background-color: #0b0b0b;
+  color: #ffffff;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0b0b0b;
+}
+::-webkit-scrollbar-thumb {
+  background: #222;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ff5500;
+}
+
+/* Custom Selection */
+::selection {
+  background: #ff5500;
+  color: white;
+}
+
+/* Smooth fade-in animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Accent Glow Utility */
+.accent-glow {
+  box-shadow: 0 0 40px -10px rgba(255, 85, 0, 0.15);
+}
+
+.accent-glow-strong {
+  box-shadow: 0 0 50px -5px rgba(255, 85, 0, 0.4);
+}
